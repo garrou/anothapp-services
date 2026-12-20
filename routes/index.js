@@ -44,7 +44,7 @@ router.use("/playlists", checkJwt, playlistRoutes);
 router.use("/achievements", checkJwt, achievementRoutes);
 router.use("/admin", checkJwt, checkAdmin, adminRoutes);
 
-router.use("*", (req, res) => {
+router.use((_, res) => {
     res.status(404).json({ message: "Not found" });
 });
 
